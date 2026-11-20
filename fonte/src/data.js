@@ -1,0 +1,117 @@
+// Dados do relatório — edite aqui e rode o build de novo.
+// status: ok | parcial | aberto | enc | sem
+
+export const periodo = { inicio: '14/09/2026', fim: '19/11/2026', atualizado: '20/11/2026' };
+
+export const tickets = [
+  { u: 'Imboassica', d: '14–15/09', c: 'Hardware', t: 'Instalação de 2 leitores de código de barras nos caixas', x: 'Serviço pedido na primeira visita da Echo.', r: 'Echo', s: 'ok' },
+  { u: 'Imboassica', d: '15/09', c: 'Impressão', t: 'Impressora de etiquetas Zebra falhando', x: 'O defeito vinha do uso de ribbon. Funcionamento restaurado. A Echo recomendou trocar por etiqueta térmica, sem ribbon.', r: 'Echo', s: 'ok' },
+  { u: 'Imboassica', d: '15/09', c: 'Impressão', t: 'Epson da ADM falhando na tinta vermelha', x: 'A Echo não fornece suprimentos. A unidade foi orientada a acionar a Prisma.', r: 'Prisma', s: 'ok' },
+  { u: 'Cabiúnas', d: '15/09', c: 'Hardware', t: 'Leitor de código de barras da balança desconfigurado', x: 'Configuração restaurada no local e atendente treinada para refazer o procedimento.', r: 'Echo', s: 'ok' },
+  { u: 'Cabiúnas', d: '15–28/09', c: 'Impressão', t: 'Impressora locada da Prisma parando', x: 'Defeito físico (engrenagem). Afetava etiquetas de alimentos, avisos e o scanner das listas de presença dos clientes. A compra de uma impressora própria chegou a ser avaliada. Em 24/09 a Prisma trocou o equipamento (saiu a HP 7740, entrou uma Epson 6270) e a impressão foi normalizada.', r: 'Prisma', s: 'ok' },
+  { u: 'Linhares', d: '15/09', c: 'Rede', t: 'Cabo de rede exposto na UTGC (exigência da Petrobras)', x: 'A Petrobras exigiu a correção sob risco de multa. Foi avaliada uma alternativa com Wi-Fi para os equipamentos.', r: 'TI / Unidade', s: 'ok' },
+  { u: 'Linhares', d: '18–22/09', c: 'Rede', t: 'Adaptador Wi-Fi sem driver no PC do escritório (Base 13)', x: 'Adaptador genérico sem driver disponível. Resolvido com cabo de rede.', r: 'TI (remoto)', s: 'ok' },
+  { u: 'Imboassica / Cabiúnas', d: '17/09–09/10', c: 'Suprimentos', t: 'Bobinas das maquininhas Cielo acabando', x: 'A entrega estava atrasada desde o início do contrato. A TI cobrou a Cielo e o envio chegou por volta de 09/10.', r: 'TI / Cielo', s: 'ok' },
+  { u: 'Cabiúnas', d: '21/09', c: 'Rede', t: 'Cabo de rede para a Starlink', x: 'A Petrobras pedia 40 m; o cabo de 20 m mandado pela Echo por motoboy resolveu.', r: 'Echo', s: 'ok' },
+  { u: 'Cabiúnas', d: '24/09', c: 'Hardware', t: 'PC da ADM com mau contato e lento', x: 'Conexão corrigida por acesso remoto. A lentidão vem da memória de 4 GB (ver Compras).', r: 'Echo (remoto)', s: 'ok' },
+  { u: 'Imboassica', d: '25/09', c: 'Totem / Pagamento', t: 'Totem sem comunicação com a maquininha', x: 'Licença TEF-HUB da Elgin bloqueada por falta de pagamento. Os comprovantes foram enviados e o desbloqueio saiu no mesmo dia.', r: 'Financeiro / Echo', s: 'ok' },
+  { u: 'Imboassica', d: '28/09', c: 'Rede', t: 'Internet caiu na unidade', x: 'O técnico do provedor (Giga) restabeleceu no local.', r: 'Provedor', s: 'ok' },
+  { u: 'Imboassica', d: '29/09', c: 'Impressão', t: 'PC da nutricionista não imprimia (erro do Windows)', x: 'Atendido remotamente.', r: 'TI', s: 'ok' },
+  { u: 'Imboassica', d: '14/09 → ~10/11', c: 'Catraca', t: 'Catraca de saída sem rede e parando', x: 'Visita em 18/09 sem acesso à sala de rede. Visita perdida em 05/10. A fabricante Tecnibra orientou desativar a catraca em 15/10. A equipe de TI da Petrobras esteve lá em 16/10. Um técnico avulso indicado pela Tecnibra consertou por volta de 10/11. O pagamento do técnico (~R$ 350) ficou programado.', r: 'Echo + Tecnibra + técnico avulso', s: 'ok' },
+  { u: 'Cabiúnas', d: '01/10–27/10', c: 'Rede', t: 'Ativação da Starlink e nova rede interna', x: 'Assinatura do plano Residencial ativada e paga via PIX em 01/10. A antena estava desalinhada e precisou de equipe de altura da Petrobras (o técnico ficou parado esperando em 15/10). Foram instalados roteadores novos e a rede foi mapeada. Concluído com "100% funcionando".', r: 'Echo', s: 'ok' },
+  { u: 'Imboassica', d: '07/10', c: 'Hardware', t: 'Maquininha Cielo com defeito', x: 'A tecla 5 não funciona e às vezes o crédito entra como débito. Pedida uma máquina nova à Cielo.', r: 'TI / Cielo', s: 'aberto' },
+  { u: 'Imboassica', d: '09–13/10', c: 'Impressão', t: 'Impressora do aquário (própria) parada', x: 'Era só um problema de conexão. Resolvido pela Echo em 13/10.', r: 'Echo', s: 'ok' },
+  { u: 'Linhares', d: '13/10', c: 'Impressão', t: 'Impressora sem imprimir a cor preta', x: 'Orientado verificar fita e configuração de impressão.', r: 'TI', s: 'ok' },
+  { u: 'Linhares', d: '13/10–09/11', c: 'Sistemas', t: 'Totem e sistema de avaliação fora do ar', x: 'O sistema anterior tinha uma fatura de ~R$ 21 mil, que a diretoria decidiu não pagar. Foi substituído por um sistema de avaliação via tablet, ativo desde 09/11.', r: 'TI', s: 'ok' },
+  { u: 'Imboassica', d: '13/10', c: 'Totem / Pagamento', t: 'Totem mostrando "terminal não habilitado"', x: 'Repassado à Echo e resolvido.', r: 'Echo', s: 'ok' },
+  { u: 'Imboassica', d: '19/10', c: 'Impressão', t: 'Zebra imprimindo layout errado (3 etiquetas)', x: 'Ajuste remoto feito pela TI, com acompanhamento do técnico da Echo.', r: 'TI / Echo', s: 'ok' },
+  { u: 'Imboassica', d: '21–22/10', c: 'Rede', t: 'Unidade sem internet por atraso de pagamento', x: 'Boleto do provedor repassado ao financeiro.', r: 'Financeiro', s: 'ok' },
+  { u: 'Imboassica / Cabiúnas', d: '20/10–16/11', c: 'Pagamentos', t: 'Vales-refeição nas maquininhas Cielo', x: 'iFood, Swile, Picpay, Caju e Flash liberados com restrições (só a opção refeição). Alelo credenciado e passando em Imboassica desde 09/11. Em Cabiúnas, Alelo e Swile ainda não passam: falta fazer o mesmo cadastro com o CNPJ de Cabiúnas.', r: 'TI / Júlio / Débora', s: 'parcial' },
+  { u: 'Imboassica', d: '26/10', c: 'Sistemas', t: 'Windows desconfigurado na ADM', x: 'Precisava da senha de administrador. Resolvido no mesmo dia.', r: 'Echo', s: 'ok' },
+  { u: 'Imboassica', d: '15–30/10', c: 'Suprimentos', t: 'Bobinas do totem (diferentes das da Cielo)', x: 'Compra paga pelo financeiro em 29–30/10.', r: 'Financeiro', s: 'ok' },
+  { u: 'Imboassica', d: '28/10–03/11', c: 'Totem / Pagamento', t: 'Totens parados por falta de pagamento (Elgin)', x: 'Boleto pago em 30/10. Os totens voltaram em 03/11, depois de uma verificação da Echo.', r: 'Financeiro / Echo', s: 'ok' },
+  { u: 'Imboassica', d: '03–04/11', c: 'Sistemas', t: 'Erro ao acessar o e-mail corporativo', x: 'Acesso normalizado em 04/11.', r: 'TI', s: 'ok' },
+  { u: 'Geral', d: '03–12/11', c: 'Sistemas', t: 'Acesso dos gestores ao Portal e app XMENU', x: 'Acessos criados para TI, Júlio e Zé Neto (o e-mail de acesso caía no spam) e troca de responsável depois do desligamento da preposta.', r: 'Echo / TI', s: 'ok' },
+  { u: 'Imboassica / Cabiúnas', d: '06/11', c: 'Avaliação', t: 'Avaliação de clientes fora do padrão do contrato', x: 'Painel analógico com 4 opções; o contrato pede 5. A recomendação é colocar tablets (ver Compras).', r: 'TI', s: 'aberto' },
+  { u: 'Imboassica', d: '09–17/11', c: 'Rede', t: 'Quedas de internet na unidade', x: '09/11: sem internet. 16/11: queda parcial (3 PCs). 17/11: a unidade inteira caiu por fatura da Giga+ em atraso (R$ 193,59). Foi paga, o modem reiniciado e um totem pediu a senha do Wi-Fi de novo.', r: 'Financeiro / Echo', s: 'ok' },
+  { u: 'Geral', d: '18/11', c: 'Sistemas', t: 'Google Workspace suspenso (e-mails parados)', x: 'Suspensão por pagamento. Normalizado no mesmo dia.', r: 'TI / Financeiro', s: 'ok' },
+  { u: 'Guanambi', d: '19/10–13/11', c: 'Hardware', t: 'TV para reuniões no escritório', x: 'A TI especificou uma TV de 50" com adaptador USB-C→HDMI e cabo HDMI de 3 m para notebook e iPhone. A compra ficou com a diretoria.', r: 'TI', s: 'ok' },
+  // novos (conversas com Lenita, Vinícius/Echo e Beatriz)
+  { u: 'Cabiúnas', d: '15/09', c: 'Pagamentos', t: 'PIX não funcionando no caixa', x: 'Problema relatado pela Echo durante a visita. A TI acionou a Cielo. Concluído.', r: 'TI / Cielo', s: 'ok' },
+  { u: 'Linhares', d: '15/09–05/10', c: 'Hardware', t: 'TV do refeitório (UTGC) com cardápio digital', x: 'A diretoria pediu a TV sempre ligada. Fire Stick instalado pelo manutentor e player de cardápio configurado remotamente (funcionando em 30/09). O monitor fica em pé e entrava em repouso; a TI enviou o passo a passo para manter o aparelho ativo. Concluído.', r: 'TI + manutenção da unidade', s: 'ok' },
+  { u: 'Linhares', d: '02/10', c: 'Sistemas', t: 'Treinamento para lançar o cardápio na TV', x: 'Pedido para treinar a colaboradora que vai lançar o cardápio, até as 15h e só pelo PC da unidade.', r: 'TI', s: 'ok' },
+  { u: 'Linhares', d: '30/09', c: 'Ponto', t: 'Ajuste de hora no relógio de ponto Control iD (UTGC)', x: 'A unidade pediu como alterar a hora do aparelho. Concluído.', r: 'TI', s: 'ok' },
+  { u: 'Linhares', d: '06/10', c: 'Impressão', t: '2 PCs da UTGC sem acesso à impressora', x: 'A TI pediu a mensagem de erro e como a impressora está conectada. O desfecho não ficou registrado.', r: 'TI', s: 'sem' },
+  { u: 'Linhares', d: '06/10', c: 'Sistemas', t: 'Criação de e-mail corporativo para nova colaboradora', x: 'Encaminhado para aprovação da Luana antes de criar a conta no Google Workspace. Concluído.', r: 'TI / Luana', s: 'ok' },
+];
+
+// custos fixos mensais conhecidos
+export const fixed = [
+  { u: 'Imboassica', f: 'Echo Sistemas', i: 'Suporte Sistema XMENU', v: 1350, venc: 'dia 30' },
+  { u: 'Imboassica', f: 'Echo Sistemas', i: 'Manutenção de infraestrutura (desde 01/10, 12 meses)', v: 875, venc: 'dia 30' },
+  { u: 'Cabiúnas', f: 'Echo Sistemas', i: 'Suporte Sistema XMENU', v: 1290, venc: 'dia 30' },
+  { u: 'Cabiúnas', f: 'Echo Sistemas', i: 'Manutenção de infraestrutura (desde 01/10, 12 meses)', v: 650, venc: 'dia 30' },
+  { u: 'Cabiúnas / Linhares', f: 'Starlink', i: 'Assinatura (fatura de 10/11 paga via PIX)', v: 378, venc: 'dia 10' },
+  { u: 'Cabiúnas', f: 'Internet 4G', i: 'Link 4G (sem contrato/fidelidade, desde 10/07)', v: 135, venc: 'dia 10' },
+  { u: 'UTE', f: 'Internet 4G', i: 'Link 4G (sem contrato/fidelidade, desde 10/07)', v: 135, venc: 'dia 10' },
+  { u: 'Linhares', f: 'Avaliação (tablet)', i: 'Avaliação via tablet (R$ 60 por unidade)', v: 60, venc: 'mensal' },
+];
+
+export const variable = [
+  { d: '18/09', u: 'Cabiúnas / UTE', i: 'Internet 4G de setembro (pago via PIX após vencimento)', v: 270, s: 'Pago' },
+  { d: '15/09', u: 'Imboassica / Cabiúnas', i: '2 visitas avulsas da Echo (antes do contrato de infra)', v: null, s: 'Faturado à parte' },
+  { d: '25/09', u: 'Imboassica', i: 'Boletos de licença TEF-HUB Elgin (totens), setembro', v: null, s: 'Pago' },
+  { d: '01/10', u: 'Cabiúnas', i: 'Starlink: primeira assinatura, na ativação', v: null, s: 'Pago (PIX)' },
+  { d: '~15/10', u: 'Imboassica / Cabiúnas', i: 'Faturas Echo vencidas em 30/09 (R$ 1.369,35 + R$ 1.308,49)', v: 2677.84, s: 'Pago com atraso' },
+  { d: '~15/10', u: 'Imboassica / Cabiúnas', i: '↳ dos quais multa e juros pelo atraso', v: 37.84, s: 'Custo de atraso' },
+  { d: '30/10', u: 'Imboassica', i: 'Boleto de licença TEF-HUB Elgin, 05/10', v: null, s: 'Pago' },
+  { d: '29–30/10', u: 'Imboassica', i: 'Bobinas do totem', v: null, s: 'Pago' },
+  { d: '30/10', u: 'Imboassica / Cabiúnas', i: '4 faturas Echo vencidas em 30/10 (valor contratual)', v: 4165, s: 'Em aberto (11/11)' },
+  { d: 'Nov', u: 'Cabiúnas', i: 'Roteador Intelbras RX 3000. Orçados R$ 740 por 2; informado R$ 389 em 27/10', v: 389, s: 'Na fatura de novembro' },
+  { d: '10/11', u: 'Cabiúnas / Linhares', i: 'Starlink: assinatura de novembro', v: 378, s: 'Pago (PIX)' },
+  { d: '12/11', u: 'Cabiúnas / UTE', i: 'Internet 4G de outubro e novembro (2 meses atrasados)', v: 540, s: 'Pagamento liberado' },
+  { d: '16/11', u: 'Imboassica', i: 'Técnico avulso das catracas. Provisionados R$ 500, estimativa ~R$ 350', v: 350, s: 'A pagar' },
+  { d: '17/11', u: 'Imboassica', i: 'Fatura em negociação Giga+ (internet cortada)', v: 193.59, s: 'Pago' },
+  { d: '18/11', u: 'Geral', i: 'Google Workspace', v: null, s: 'Pago / normalizado' },
+  { d: '—', u: 'Imboassica / Cabiúnas', i: 'Sistema de avaliação cobrado sem instalação: valor a devolver à Bem Nutri', v: -120, s: 'Crédito a devolver' },
+  { d: '04/11', u: 'Linhares', i: 'Fatura do sistema anterior do totem (~R$ 21 mil)', v: null, s: 'Contestada, não será paga' },
+];
+
+export const timeline = [
+  { d: '15/09', t: 'Internet 4G de Cabiúnas e UTE vencida desde 10/09. Paga em 18/09.', ok: true },
+  { d: '25/09', t: 'Totens de Imboassica bloqueados pela Elgin por boletos em aberto. Pagos e desbloqueados no mesmo dia.', ok: true },
+  { d: '14–15/10', t: 'Faturas da Echo vencidas em 30/09. A central suspendeu as licenças do XMENU em 15/10, com multa e juros de R$ 37,84. Pagas em seguida.', ok: true },
+  { d: '14/10', t: 'Internet 4G de outubro não paga (vencimento caiu num feriado). Ficou em aberto até 12/11.', ok: true },
+  { d: '21–22/10', t: 'Imboassica sem internet por atraso no pagamento do provedor.', ok: true },
+  { d: '28/10', t: 'Totens de Imboassica parados de novo (boleto Elgin de 05/10). Pago em 30/10 e normalizado em 03/11.', ok: true },
+  { d: '03/11 → hoje', t: '4 faturas da Echo vencidas em 30/10 (Sistema + Infra das duas unidades). Ainda em aberto na última cobrança, em 11/11.', ok: false },
+  { d: '17/11', t: 'Imboassica inteira sem internet: fatura Giga+ de R$ 193,59 em atraso. Paga no mesmo dia.', ok: true },
+  { d: '18/11', t: 'Google Workspace suspenso e e-mails da empresa parados. Normalizado no mesmo dia.', ok: true },
+];
+
+export const buys = [
+  { u: 'Imboassica / Cabiúnas', i: '2 celulares fixos + suporte para o ponto eletrônico', st: 'Cotação enviada, aguardando o financeiro', v: null },
+  { u: 'Cabiúnas', i: 'Computador novo', st: 'Pedido ao financeiro em 14/10', v: null },
+  { u: 'Cabiúnas', i: 'Aumento de memória dos PCs (hoje 4 GB)', st: 'Recomendação da Echo', v: null },
+  { u: 'Imboassica / Cabiúnas', i: '2 tablets + 2 suportes para avaliação de clientes', st: 'Recomendado em 06/11 (adequação ao contrato)', v: null },
+  { u: 'Imboassica', i: 'Maquininha Cielo nova (tecla com defeito)', st: 'Pedido à Cielo', v: null },
+  { u: 'Imboassica', i: 'Etiquetas Zebra (12 rolos, sem ribbon)', st: 'Enviado às compras em 28/10', v: 391 },
+  { u: 'Imboassica / Cabiúnas', i: 'MealPass, app de controle de consumo proposto pela Echo (10–15 dias)', st: 'Aguardando decisão desde 20/10', v: null },
+  { u: 'Linhares', i: 'Suporte presencial de TI (impressoras, computadores, rede)', st: 'Cotação em análise', v: null },
+];
+
+export const inventario = [
+  { u: 'Imboassica', i: 'Maquininhas de cartão', q: '4' },
+  { u: 'Cabiúnas', i: 'Maquininhas de cartão (2 caixas + autoatendimento)', q: '3' },
+];
+
+export const calendario = [
+  { dia: '10', conta: 'Starlink: Cabiúnas e Linhares (PIX)', v: 378 },
+  { dia: '10', conta: 'Internet 4G: Cabiúnas e UTE', v: 270 },
+  { dia: '30', conta: 'Echo: Sistema XMENU + Infra (Imboassica e Cabiúnas)', v: 4165 },
+  { dia: 'Mensal', conta: 'Licenças TEF-HUB Elgin (totens, 2 CNPJs)', v: null },
+  { dia: 'Mensal', conta: 'Internet Giga+ Imboassica', v: null },
+  { dia: 'Mensal', conta: 'Google Workspace (cartão)', v: null },
+];
+
+export const fontes = 'Conversas de WhatsApp com Echo Sistemas (Maurício e Vinícius), Zé Neto, Júlio, Uanderson (internet 4G), Natália e Letícia (Imboassica), Beatriz (Cabiúnas) e Lenita (Linhares), além da fatura da Starlink de 10/11.';

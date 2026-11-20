@@ -1,0 +1,17 @@
+{
+  "name": "relatorio-ti-bemnutri",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && cp dist/index.html ../index.html"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^6.5.0",
+    "@mui/material": "^6.5.0",
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
