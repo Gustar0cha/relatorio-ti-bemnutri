@@ -14,6 +14,8 @@ import ScheduleIcon from '@mui/icons-material/Schedule';
 import ForwardIcon from '@mui/icons-material/Forward';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
+import DownloadIcon from '@mui/icons-material/Download';
+import { Button } from '@mui/material';
 import { tickets, fixed, variable, timeline, buys, inventario, calendario, periodo, fontes, prestadores, acionar, acessos } from './data.js';
 
 const GREEN = '#285F48', GOLD = '#C09E57';
@@ -444,6 +446,34 @@ function Prestadores() {
   );
 }
 
+/* ---------- Exportar XML ---------- */
+const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const el = (tag, obj, ind) => `${ind}<${tag}>\n` + Object.entries(obj).map(([k, v]) => `${ind}  <${k}>${esc(v)}</${k}>`).join('\n') + `\n${ind}</${tag}>`;
+const group = (tag, item, rows) => `  <${tag}>\n` + rows.map((r) => el(item, r, '    ')).join('\n') + `\n  </${tag}>`;
+function baixarXML() {
+  const stLabel = (k) => STATUS[k].label;
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    `<relatorioTI empresa="Bem Nutri" periodoInicio="${periodo.inicio}" periodoFim="${periodo.fim}" atualizadoEm="${periodo.atualizado}">`,
+    group('prestadores', 'prestador', prestadores.map((p) => ({ nome: p.n, contato: p.p, tipo: p.tipo, unidades: p.u, servico: p.o, naoCobre: p.nao, custo: p.custo, pagamento: p.pg, situacao: p.st }))),
+    group('chamados', 'chamado', tickets.map((t, i) => ({ numero: i + 1, data: t.d, unidade: t.u, categoria: t.c, titulo: t.t, descricao: t.x, responsavel: t.r, status: stLabel(t.s) }))),
+    group('custosFixos', 'custo', fixed.map((f) => ({ unidade: f.u, fornecedor: f.f, item: f.i, valorMensal: f.v.toFixed(2), vencimento: f.venc }))),
+    group('pagamentosAvulsos', 'pagamento', variable.map((v) => ({ data: v.d, unidade: v.u, item: v.i, valor: v.v === null ? '' : v.v.toFixed(2), situacao: v.s }))),
+    group('atrasos', 'ocorrencia', timeline.map((x) => ({ data: x.d, descricao: x.t, situacao: x.ok ? 'normalizado' : 'pendente' }))),
+    group('comprasPendentes', 'compra', buys.map((b) => ({ unidade: b.u, item: b.i, situacao: b.st, valor: b.v === null ? '' : b.v.toFixed(2) }))),
+    group('vencimentos', 'vencimento', calendario.map((c) => ({ dia: c.dia, conta: c.conta, valor: c.v === null ? '' : c.v.toFixed(2) }))),
+    group('quemAcionar', 'item', acionar.map(([a, b]) => ({ situacao: a, acionar: b }))),
+    group('acessosATransferir', 'acesso', acessos.map(([a, b]) => ({ acesso: a, uso: b }))),
+    group('equipamentos', 'equipamento', inventario.map((x) => ({ unidade: x.u, item: x.i, quantidade: x.q }))),
+    '</relatorioTI>',
+  ].join('\n');
+  const url = URL.createObjectURL(new Blob([xml], { type: 'application/xml;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = `relatorio-ti-bemnutri-${periodo.atualizado.split('/').reverse().join('-')}.xml`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function App() {
   const [tab, setTab] = useState(0);
   const go = (i) => { setTab(i); window.scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -461,6 +491,15 @@ function App() {
           <Box sx={{ mt: 2, display: 'inline-flex', alignItems: 'center', gap: 1, bgcolor: 'rgba(255,255,255,.12)', border: '1px solid rgba(255,255,255,.25)', borderRadius: 2, px: 1.5, py: .75 }}>
             <Typography variant="body2" sx={{ color: '#fff' }}><b style={{ color: GOLD }}>Atenção:</b> o contrato de suporte de TI terminou em 30/11/2026. A aba <b>Prestadores</b> mostra quem cuida de cada serviço daqui em diante.</Typography>
           </Box>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ xs: 'stretch', sm: 'center' }} sx={{ mt: 1.5 }}>
+            <Box sx={{ bgcolor: GOLD, color: '#1d2a24', borderRadius: 2, px: 1.5, py: .75 }}>
+              <Typography variant="body2"><b>Este link fica disponível por 7 dias, até {periodo.expira}.</b> Baixe os dados para guardar uma cópia.</Typography>
+            </Box>
+            <Button variant="contained" onClick={baixarXML} startIcon={<DownloadIcon />}
+              sx={{ bgcolor: '#fff', color: GREEN, fontWeight: 700, textTransform: 'none', whiteSpace: 'nowrap', '&:hover': { bgcolor: '#e8f0ec' } }}>
+              Baixar tudo em XML
+            </Button>
+          </Stack>
         </Container>
       </Box>
       <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: '1px solid #e2e6e3' }}>

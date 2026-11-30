@@ -1,7 +1,7 @@
 // Dados do relatório — edite aqui e rode o build de novo.
 // status: ok | parcial | aberto | enc | sem
 
-export const periodo = { inicio: '14/09/2026', fim: '30/11/2026', atualizado: '30/11/2026' };
+export const periodo = { inicio: '14/09/2026', fim: '30/11/2026', atualizado: '30/11/2026', expira: '07/12/2026' };
 
 export const tickets = [
   { u: 'Imboassica', d: '14–15/09', c: 'Hardware', t: 'Instalação de 2 leitores de código de barras nos caixas', x: 'Serviço pedido na primeira visita da Echo.', r: 'Echo', s: 'ok' },
@@ -59,7 +59,7 @@ export const fixed = [
   { u: 'Cabiúnas', f: 'Elgin (TEF-HUB)', i: 'Licença do totem de autoatendimento (boleto)', v: 120, venc: 'dia 05' },
   { u: 'Cabiúnas', f: 'Internet 4G', i: 'Link 4G (sem contrato/fidelidade, desde 10/07)', v: 135, venc: 'dia 10' },
   { u: 'UTE', f: 'Internet 4G', i: 'Link 4G (sem contrato/fidelidade, desde 10/07)', v: 135, venc: 'dia 10' },
-  { u: 'Linhares', f: 'Avaliação (tablet)', i: 'Avaliação via tablet (R$ 60 por unidade)', v: 60, venc: 'mensal' },
+  { u: 'Linhares / Imboassica / Cabiúnas', f: 'Avaliação (tablet)', i: 'Avaliação via tablet (R$ 60 por unidade × 3)', v: 180, venc: 'mensal' },
 ];
 
 export const variable = [
@@ -81,7 +81,6 @@ export const variable = [
   { d: '27/11', u: 'Cabiúnas', i: 'Licença TEF-HUB Elgin do totem (NF 124007-1, venceu em 05/11)', v: 120, s: 'Pago com atraso (27/11)' },
   { d: '01/11', u: 'Geral', i: 'Suporte de TI: outubro (NFS-e nº 8). Com multa e juros, R$ 3.706,77 em 30/11', v: 3600, s: 'Em aberto' },
   { d: '01/12', u: 'Geral', i: 'Suporte de TI: novembro, último mês do contrato', v: 3600, s: 'A vencer' },
-  { d: '—', u: 'Imboassica / Cabiúnas', i: 'Sistema de avaliação cobrado sem instalação: valor a devolver à Bem Nutri', v: -120, s: 'Crédito a devolver' },
   { d: '04/11', u: 'Linhares', i: 'Fatura do sistema anterior do totem (~R$ 21 mil)', v: null, s: 'Contestada, não será paga' },
 ];
 
@@ -170,17 +169,14 @@ export const prestadores = [
   { n: 'Control iD', p: 'Fabricante', tipo: 'Equipamento', u: 'Linhares (UTGC) e outras',
     o: 'Relógios de ponto eletrônico.',
     nao: '', custo: '—', pg: '—', st: 'Ativo' },
-  { n: 'Sistema de avaliação via tablet', p: 'Gustavo Rocha (MEI)', tipo: 'Sistema', u: 'Linhares',
+  { n: 'Sistema de avaliação via tablet', p: 'Gustavo Rocha (MEI)', tipo: 'Sistema', u: 'Linhares, Imboassica, Cabiúnas',
     o: 'Avaliação de satisfação dos clientes no refeitório. Substituiu o sistema anterior de Linhares.',
-    nao: '', custo: 'R$ 60,00/mês por unidade', pg: '—', st: 'Ativo desde 09/11' },
+    nao: '', custo: 'R$ 180,00/mês (R$ 60 por unidade × 3)', pg: '—', st: 'Ativo desde 09/11' },
   { n: 'Sistema anterior de avaliação/totem', p: 'Fornecedor anterior', tipo: 'Sistema', u: 'Linhares',
     o: 'Avaliação/totem usado antes em Linhares.', nao: '', custo: 'fatura de ~R$ 21 mil contestada', pg: '—', st: 'Desativado' },
   { n: 'Suporte de TI geral', p: 'Gustavo Rocha (MEI)', tipo: 'Suporte', u: 'Todas',
     o: 'Atendimento às unidades, gestão dos fornecedores acima, Google Workspace, credenciamentos e este relatório.',
     nao: '', custo: 'R$ 3.600,00/mês', pg: 'NFS-e, dia 01', st: 'Encerrado em 30/11/2026' },
-  { n: 'TI da Petrobras', p: 'Equipe de TI da base', tipo: 'Infraestrutura', u: 'Bases Petrobras',
-    o: 'Rede, salas técnicas, equipe de altura e liberação de acesso para técnicos dentro das bases.',
-    nao: '', custo: '—', pg: '—', st: 'Cliente' },
 ];
 
 // "Deu problema, quem eu chamo?"
