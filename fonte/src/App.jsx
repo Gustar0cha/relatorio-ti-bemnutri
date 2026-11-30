@@ -14,7 +14,7 @@ import ScheduleIcon from '@mui/icons-material/Schedule';
 import ForwardIcon from '@mui/icons-material/Forward';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import { tickets, fixed, variable, timeline, buys, inventario, calendario, periodo, fontes } from './data.js';
+import { tickets, fixed, variable, timeline, buys, inventario, calendario, periodo, fontes, prestadores, acionar, acessos } from './data.js';
 
 const GREEN = '#285F48', GOLD = '#C09E57';
 const theme = createTheme({
@@ -92,7 +92,7 @@ function Resumo({ goTo }) {
         <Grid size={{ xs: 6, md: 2.4 }}><Kpi label="Resolvidos" value={ok} note={`${Math.round((ok / total) * 100)}% do total`} /></Grid>
         <Grid size={{ xs: 6, md: 2.4 }}><Kpi label="Pendentes" value={total - ok} note="abertos, parciais ou sem desfecho" /></Grid>
         <Grid size={{ xs: 6, md: 2.4 }}><Kpi label="Atrasos de pagamento" value={timeline.length} note="serviços parados ou ameaçados" /></Grid>
-        <Grid size={{ xs: 12, md: 2.4 }}><Kpi accent label="Custo fixo mensal conhecido" value={brl(fixedTotal)} note="sem Giga+, Elgin e Google" /></Grid>
+        <Grid size={{ xs: 12, md: 2.4 }}><Kpi accent label="Custo fixo mensal conhecido" value={brl(fixedTotal)} note="sem Giga+, Google e Elgin de Imboassica" /></Grid>
       </Grid>
 
       <Grid container spacing={2} sx={{ mt: 1 }}>
@@ -120,7 +120,7 @@ function Resumo({ goTo }) {
         </Grid>
       </Grid>
 
-      <Alert severity="warning" icon={<WarningAmberIcon />} sx={{ mt: 2, cursor: 'pointer' }} onClick={() => goTo(3)}>
+      <Alert severity="warning" icon={<WarningAmberIcon />} sx={{ mt: 2, cursor: 'pointer' }} onClick={() => goTo(4)}>
         <b>Atraso de pagamento foi o principal problema do período:</b> foram {timeline.length} ocorrências, que pararam totens, internet, XMENU e e-mails. Toque para ver a linha do tempo.
       </Alert>
     </>
@@ -221,7 +221,7 @@ function Custos() {
         <Grid size={{ xs: 12, md: 5 }}>
           <Card sx={{ height: '100%' }}><CardContent>
             <Typography variant="subtitle2">Custo fixo mensal por fornecedor</Typography>
-            <Typography variant="caption" color="text.secondary">Giga+ (fixo), licenças Elgin e Google Workspace ficam de fora porque os valores não foram informados.</Typography>
+            <Typography variant="caption" color="text.secondary">Giga+ (mensalidade), Elgin de Imboassica e Google Workspace ficam de fora porque os valores não foram informados. O suporte de TI (encerrado em 30/11) também não entra.</Typography>
             <Stack spacing={1.5} sx={{ mt: 2 }}>
               {bySupplier.map(([f, v]) => (
                 <Bar key={f} label={f} value={v} max={max} fmt={brl} labelWidth={124}
@@ -376,10 +376,78 @@ function Atencao() {
   );
 }
 
+/* ---------- Prestadores ---------- */
+const TIPO_COR = { 'Sistema': ['#e8eef7', '#3b5b8a'], 'Sistema + Suporte': ['#e8eef7', '#3b5b8a'], 'Internet': ['#e8f0ec', GREEN], 'Pagamentos': ['#f6efe0', '#7a5f22'], 'Equipamento': ['#f1ecf6', '#5d4a7a'], 'Suporte': ['#fbe9e2', '#8a4a2f'], 'Infraestrutura': ['#eef1ef', '#4a5852'] };
+function Prestadores() {
+  const [tipo, setTipo] = useState('Todos');
+  const tipos = ['Todos', ...new Set(prestadores.map((p) => p.tipo))];
+  const list = prestadores.filter((p) => tipo === 'Todos' || p.tipo === tipo);
+  return (
+    <Section title="Prestadores de serviço" sub="Quem presta serviço para quê, em quais unidades, quanto custa e como é pago.">
+      <Box sx={{ overflowX: 'auto', pb: 1, mb: 1 }}>
+        <ToggleButtonGroup exclusive size="small" color="primary" value={tipo} onChange={(e, v) => v && setTipo(v)}>
+          {tipos.map((t) => <ToggleButton key={t} value={t} sx={{ textTransform: 'none', fontWeight: 650, px: 1.6, whiteSpace: 'nowrap' }}>{t}</ToggleButton>)}
+        </ToggleButtonGroup>
+      </Box>
+      <Grid container spacing={1.5}>
+        {list.map((p) => {
+          const [bg, fg] = TIPO_COR[p.tipo] || ['#eef1ef', '#4a5852'];
+          const encerrado = /Encerrado|Desativado/.test(p.st);
+          return (
+            <Grid key={p.n} size={{ xs: 12, sm: 6, lg: 4 }}>
+              <Card sx={{ height: '100%', opacity: encerrado ? .8 : 1 }}>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                  <Stack direction="row" spacing={.75} sx={{ mb: 1, flexWrap: 'wrap', rowGap: .75 }}>
+                    <Chip size="small" label={p.tipo} sx={{ bgcolor: bg, color: fg }} />
+                    <Chip size="small" variant="outlined" label={p.st} color={encerrado ? 'default' : /aberto|bloque|cortou|suspenso|defeito|Parcial/.test(p.st) ? 'warning' : 'success'} />
+                  </Stack>
+                  <Typography fontWeight={750} sx={{ fontSize: 17 }}>{p.n}</Typography>
+                  {p.p !== '—' && <Typography variant="caption" color="text.secondary" display="block">{p.p}</Typography>}
+                  <Typography variant="body2" sx={{ mt: 1 }}>{p.o}</Typography>
+                  {p.nao && <Typography variant="body2" color="warning.main" sx={{ mt: .75 }}>{p.nao}</Typography>}
+                  <Divider sx={{ my: 1.25 }} />
+                  <Box sx={{ display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: 1.5, rowGap: .5 }}>
+                    <Typography variant="caption" color="text.secondary">Unidades</Typography><Typography variant="caption" fontWeight={650}>{p.u}</Typography>
+                    <Typography variant="caption" color="text.secondary">Custo</Typography><Typography variant="caption" fontWeight={650}>{p.custo}</Typography>
+                    <Typography variant="caption" color="text.secondary">Pagamento</Typography><Typography variant="caption" fontWeight={650}>{p.pg}</Typography>
+                  </Box>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
+
+      <Grid container spacing={2} sx={{ mt: 1 }}>
+        <Grid size={{ xs: 12, md: 7 }}>
+          <Card sx={{ height: '100%' }}><CardContent>
+            <Typography variant="subtitle2" gutterBottom>Deu problema? Quem acionar</Typography>
+            <ResponsiveRows rows={acionar.map(([a, b]) => ({ a, b }))} cols={[{ k: 'a', h: 'Situação', main: true }, { k: 'b', h: 'Acionar' }]} />
+          </CardContent></Card>
+        </Grid>
+        <Grid size={{ xs: 12, md: 5 }}>
+          <Card sx={{ height: '100%' }}><CardContent>
+            <Typography variant="subtitle2">Acessos para transferir à administração</Typography>
+            <Typography variant="caption" color="text.secondary">Hoje estão com a TI. As senhas não aparecem aqui e devem ser trocadas na transferência, já que algumas circularam pelo WhatsApp.</Typography>
+            <List disablePadding sx={{ mt: 1 }}>
+              {acessos.map(([a, b]) => (
+                <ListItem key={a} disableGutters alignItems="flex-start" sx={{ py: .5 }}>
+                  <ListItemIcon sx={{ minWidth: 30, mt: .3 }}><ForwardIcon color="primary" fontSize="small" /></ListItemIcon>
+                  <ListItemText primary={<Typography variant="body2" fontWeight={700}>{a}</Typography>} secondary={b} />
+                </ListItem>
+              ))}
+            </List>
+          </CardContent></Card>
+        </Grid>
+      </Grid>
+    </Section>
+  );
+}
+
 function App() {
   const [tab, setTab] = useState(0);
   const go = (i) => { setTab(i); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const views = [<Resumo goTo={go} />, <Chamados />, <Custos />, <Atrasos />, <Compras />, <Atencao />];
+  const views = [<Resumo goTo={go} />, <Prestadores />, <Chamados />, <Custos />, <Atrasos />, <Compras />, <Atencao />];
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
@@ -390,12 +458,15 @@ function App() {
           <Typography variant="body2" sx={{ color: '#d9e6df', mt: 1, maxWidth: 760 }}>
             Período de {periodo.inicio} a {periodo.fim}. Consolidado a partir das conversas de atendimento com fornecedores e unidades. Valores que só existiam em imagens ou anexos estão marcados como "não informado".
           </Typography>
+          <Box sx={{ mt: 2, display: 'inline-flex', alignItems: 'center', gap: 1, bgcolor: 'rgba(255,255,255,.12)', border: '1px solid rgba(255,255,255,.25)', borderRadius: 2, px: 1.5, py: .75 }}>
+            <Typography variant="body2" sx={{ color: '#fff' }}><b style={{ color: GOLD }}>Atenção:</b> o contrato de suporte de TI terminou em 30/11/2026. A aba <b>Prestadores</b> mostra quem cuida de cada serviço daqui em diante.</Typography>
+          </Box>
         </Container>
       </Box>
       <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: '1px solid #e2e6e3' }}>
         <Container maxWidth="lg" disableGutters>
           <Tabs value={tab} onChange={(e, v) => go(v)} variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile>
-            {['Resumo', 'Chamados', 'Custos', 'Atrasos', 'Compras', 'Atenção'].map((l) => <Tab key={l} label={l} />)}
+            {['Resumo', 'Prestadores', 'Chamados', 'Custos', 'Atrasos', 'Compras', 'Atenção'].map((l) => <Tab key={l} label={l} />)}
           </Tabs>
         </Container>
       </AppBar>

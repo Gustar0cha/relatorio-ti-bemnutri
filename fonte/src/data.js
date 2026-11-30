@@ -1,7 +1,7 @@
 // Dados do relatório — edite aqui e rode o build de novo.
 // status: ok | parcial | aberto | enc | sem
 
-export const periodo = { inicio: '14/09/2026', fim: '19/11/2026', atualizado: '20/11/2026' };
+export const periodo = { inicio: '14/09/2026', fim: '30/11/2026', atualizado: '30/11/2026' };
 
 export const tickets = [
   { u: 'Imboassica', d: '14–15/09', c: 'Hardware', t: 'Instalação de 2 leitores de código de barras nos caixas', x: 'Serviço pedido na primeira visita da Echo.', r: 'Echo', s: 'ok' },
@@ -43,6 +43,10 @@ export const tickets = [
   { u: 'Linhares', d: '30/09', c: 'Ponto', t: 'Ajuste de hora no relógio de ponto Control iD (UTGC)', x: 'A unidade pediu como alterar a hora do aparelho. Concluído.', r: 'TI', s: 'ok' },
   { u: 'Linhares', d: '06/10', c: 'Impressão', t: '2 PCs da UTGC sem acesso à impressora', x: 'A TI pediu a mensagem de erro e como a impressora está conectada. O desfecho não ficou registrado.', r: 'TI', s: 'sem' },
   { u: 'Linhares', d: '06/10', c: 'Sistemas', t: 'Criação de e-mail corporativo para nova colaboradora', x: 'Encaminhado para aprovação da Luana antes de criar a conta no Google Workspace. Concluído.', r: 'TI / Luana', s: 'ok' },
+  // novos (conversas com Iara/financeiro e Júlio)
+  { u: 'Geral', d: '30/10 · 16/11', c: 'Sistemas', t: 'E-mail corporativo do financeiro', x: 'Conta criada para o financeiro em 30/10. Senha recuperada em 16/11.', r: 'TI', s: 'ok' },
+  { u: 'Cabiúnas', d: '27/11', c: 'Totem / Pagamento', t: 'Totem bloqueado por licença TEF-HUB vencida', x: 'Boleto Elgin de R$ 120 vencido em 05/11. A Echo avisou do bloqueio e o financeiro pagou no mesmo dia.', r: 'Financeiro / Echo', s: 'ok' },
+  { u: 'Geral', d: '26/11', c: 'Sistemas', t: 'Suspender e-mail corporativo de colaboradora desligada', x: 'Pedido da administração em 26/11. Confirmar no painel do Google Workspace se a conta foi suspensa.', r: 'TI', s: 'sem' },
 ];
 
 // custos fixos mensais conhecidos
@@ -52,6 +56,7 @@ export const fixed = [
   { u: 'Cabiúnas', f: 'Echo Sistemas', i: 'Suporte Sistema XMENU', v: 1290, venc: 'dia 30' },
   { u: 'Cabiúnas', f: 'Echo Sistemas', i: 'Manutenção de infraestrutura (desde 01/10, 12 meses)', v: 650, venc: 'dia 30' },
   { u: 'Cabiúnas / Linhares', f: 'Starlink', i: 'Assinatura (fatura de 10/11 paga via PIX)', v: 378, venc: 'dia 10' },
+  { u: 'Cabiúnas', f: 'Elgin (TEF-HUB)', i: 'Licença do totem de autoatendimento (boleto)', v: 120, venc: 'dia 05' },
   { u: 'Cabiúnas', f: 'Internet 4G', i: 'Link 4G (sem contrato/fidelidade, desde 10/07)', v: 135, venc: 'dia 10' },
   { u: 'UTE', f: 'Internet 4G', i: 'Link 4G (sem contrato/fidelidade, desde 10/07)', v: 135, venc: 'dia 10' },
   { u: 'Linhares', f: 'Avaliação (tablet)', i: 'Avaliação via tablet (R$ 60 por unidade)', v: 60, venc: 'mensal' },
@@ -68,11 +73,14 @@ export const variable = [
   { d: '29–30/10', u: 'Imboassica', i: 'Bobinas do totem', v: null, s: 'Pago' },
   { d: '30/10', u: 'Imboassica / Cabiúnas', i: '4 faturas Echo vencidas em 30/10 (valor contratual)', v: 4165, s: 'Em aberto (11/11)' },
   { d: 'Nov', u: 'Cabiúnas', i: 'Roteador Intelbras RX 3000. Orçados R$ 740 por 2; informado R$ 389 em 27/10', v: 389, s: 'Na fatura de novembro' },
-  { d: '10/11', u: 'Cabiúnas / Linhares', i: 'Starlink: assinatura de novembro', v: 378, s: 'Pago (PIX)' },
+  { d: '10–12/11', u: 'Cabiúnas / Linhares', i: 'Starlink: assinatura de novembro (o pagamento falhou em 11/11, com aviso de suspensão)', v: 378, s: 'Pago (PIX)' },
   { d: '12/11', u: 'Cabiúnas / UTE', i: 'Internet 4G de outubro e novembro (2 meses atrasados)', v: 540, s: 'Pagamento liberado' },
-  { d: '16/11', u: 'Imboassica', i: 'Técnico avulso das catracas. Provisionados R$ 500, estimativa ~R$ 350', v: 350, s: 'A pagar' },
+  { d: '16–17/11', u: 'Imboassica', i: 'Técnico avulso das catracas (provisionados R$ 500; valor exato na NF)', v: 350, s: 'Pago (comprovante 17/11)' },
   { d: '17/11', u: 'Imboassica', i: 'Fatura em negociação Giga+ (internet cortada)', v: 193.59, s: 'Pago' },
   { d: '18/11', u: 'Geral', i: 'Google Workspace', v: null, s: 'Pago / normalizado' },
+  { d: '27/11', u: 'Cabiúnas', i: 'Licença TEF-HUB Elgin do totem (NF 124007-1, venceu em 05/11)', v: 120, s: 'Pago com atraso (27/11)' },
+  { d: '01/11', u: 'Geral', i: 'Suporte de TI: outubro (NFS-e nº 8). Com multa e juros, R$ 3.706,77 em 30/11', v: 3600, s: 'Em aberto' },
+  { d: '01/12', u: 'Geral', i: 'Suporte de TI: novembro, último mês do contrato', v: 3600, s: 'A vencer' },
   { d: '—', u: 'Imboassica / Cabiúnas', i: 'Sistema de avaliação cobrado sem instalação: valor a devolver à Bem Nutri', v: -120, s: 'Crédito a devolver' },
   { d: '04/11', u: 'Linhares', i: 'Fatura do sistema anterior do totem (~R$ 21 mil)', v: null, s: 'Contestada, não será paga' },
 ];
@@ -80,13 +88,16 @@ export const variable = [
 export const timeline = [
   { d: '15/09', t: 'Internet 4G de Cabiúnas e UTE vencida desde 10/09. Paga em 18/09.', ok: true },
   { d: '25/09', t: 'Totens de Imboassica bloqueados pela Elgin por boletos em aberto. Pagos e desbloqueados no mesmo dia.', ok: true },
+  { d: '08/10', t: 'Sistema de avaliação de Linhares fora do ar por falta de pagamento (o sistema anterior, de fatura alta). Substituído pela avaliação via tablet em 09/11.', ok: true },
   { d: '14–15/10', t: 'Faturas da Echo vencidas em 30/09. A central suspendeu as licenças do XMENU em 15/10, com multa e juros de R$ 37,84. Pagas em seguida.', ok: true },
   { d: '14/10', t: 'Internet 4G de outubro não paga (vencimento caiu num feriado). Ficou em aberto até 12/11.', ok: true },
   { d: '21–22/10', t: 'Imboassica sem internet por atraso no pagamento do provedor.', ok: true },
   { d: '28/10', t: 'Totens de Imboassica parados de novo (boleto Elgin de 05/10). Pago em 30/10 e normalizado em 03/11.', ok: true },
-  { d: '03/11 → hoje', t: '4 faturas da Echo vencidas em 30/10 (Sistema + Infra das duas unidades). Ainda em aberto na última cobrança, em 11/11.', ok: false },
+  { d: '03/11 → 11/11', t: '4 faturas da Echo vencidas em 30/10 (Sistema + Infra das duas unidades). Ainda em aberto na última cobrança registrada, em 11/11.', ok: false },
+  { d: '11/11', t: 'O pagamento da Starlink (Cabiúnas e Linhares) falhou, com aviso de suspensão da conta. Pago via PIX em seguida.', ok: true },
   { d: '17/11', t: 'Imboassica inteira sem internet: fatura Giga+ de R$ 193,59 em atraso. Paga no mesmo dia.', ok: true },
-  { d: '18/11', t: 'Google Workspace suspenso e e-mails da empresa parados. Normalizado no mesmo dia.', ok: true },
+  { d: '18/11', t: 'Google Workspace suspenso e e-mails da empresa parados. O aviso veio em 30/10 (cartão cadastrado inativo, 4 dias para regularizar). Normalizado no mesmo dia.', ok: true },
+  { d: '27/11', t: 'Totem de Cabiúnas bloqueado: licença TEF-HUB Elgin de R$ 120 vencida desde 05/11. Paga em 27/11.', ok: true },
 ];
 
 export const buys = [
@@ -109,9 +120,89 @@ export const calendario = [
   { dia: '10', conta: 'Starlink: Cabiúnas e Linhares (PIX)', v: 378 },
   { dia: '10', conta: 'Internet 4G: Cabiúnas e UTE', v: 270 },
   { dia: '30', conta: 'Echo: Sistema XMENU + Infra (Imboassica e Cabiúnas)', v: 4165 },
-  { dia: 'Mensal', conta: 'Licenças TEF-HUB Elgin (totens, 2 CNPJs)', v: null },
+  { dia: '05', conta: 'Licença TEF-HUB Elgin: totem de Cabiúnas', v: 120 },
+  { dia: '05', conta: 'Licença TEF-HUB Elgin: totens de Imboassica', v: null },
   { dia: 'Mensal', conta: 'Internet Giga+ Imboassica', v: null },
   { dia: 'Mensal', conta: 'Google Workspace (cartão)', v: null },
 ];
 
-export const fontes = 'Conversas de WhatsApp com Echo Sistemas (Maurício e Vinícius), Zé Neto, Júlio, Uanderson (internet 4G), Natália e Letícia (Imboassica), Beatriz (Cabiúnas) e Lenita (Linhares), além da fatura da Starlink de 10/11.';
+export const fontes = 'Conversas de WhatsApp com Echo Sistemas (Maurício e Vinícius), Zé Neto, Júlio, Uanderson (internet 4G), Natália e Letícia (Imboassica), Beatriz (Cabiúnas), Lenita e Júlio Eloy (Linhares) e Iara (financeiro), além da fatura da Starlink de 10/11.';
+
+// Quem presta serviço para quê
+// tipo: Sistema | Infraestrutura | Equipamento | Pagamentos | Internet | Suporte
+export const prestadores = [
+  { n: 'Echo Sistemas', p: 'Maurício (comercial/suporte) · Vinícius (técnico)', tipo: 'Sistema + Suporte', u: 'Imboassica, Cabiúnas',
+    o: 'Sistema XMENU (caixa/PDV, Portal e app de gestão), suporte do sistema e manutenção de infraestrutura: rede, computadores, impressoras próprias, totens, leitores e balança. Visita mensal obrigatória.',
+    nao: 'Não fornece suprimentos de impressora e não conserta catraca (só dá apoio).', custo: 'R$ 4.165,00/mês', pg: 'Boleto, dia 30', st: 'Ativo · 4 faturas em aberto desde 30/10' },
+  { n: 'Prisma', p: '—', tipo: 'Equipamento', u: 'Cabiúnas, Imboassica',
+    o: 'Locação, manutenção e suprimentos das impressoras multifuncionais da ADM (em Cabiúnas, a Epson 6270 que substituiu a HP em 24/09).',
+    nao: '', custo: 'não informado', pg: '—', st: 'Ativo' },
+  { n: 'Elgin', p: 'Portal de Boletos Elgin', tipo: 'Pagamentos', u: 'Imboassica, Cabiúnas',
+    o: 'Licença TEF-HUB dos totens de autoatendimento, que liga o totem à maquininha. Licença vencida = totem bloqueado. 2ª via no portal com CNPJ da unidade + número da NF.',
+    nao: '', custo: 'R$ 120,00/mês por licença (valor de Cabiúnas)', pg: 'Boleto, dia 05', st: 'Ativo · bloqueou 3 vezes no período' },
+  { n: 'Cielo', p: 'Representante comercial', tipo: 'Pagamentos', u: 'Imboassica (4), Cabiúnas (3)',
+    o: 'Maquininhas de cartão, bobinas e credenciamento de bandeiras de vale-refeição (iFood, Swile, Picpay, Caju, Flash).',
+    nao: '', custo: 'taxas por transação (não levantadas)', pg: '—', st: 'Ativo · 1 máquina com defeito em Imboassica' },
+  { n: 'Alelo', p: 'Credenciamento feito por Débora/Júlio', tipo: 'Pagamentos', u: 'Imboassica (Cabiúnas pendente)',
+    o: 'Aceite do vale Alelo nas maquininhas. Credenciado em Imboassica; Cabiúnas precisa de cadastro com o CNPJ próprio.',
+    nao: '', custo: 'não informado', pg: '—', st: 'Parcial' },
+  { n: 'Giga+', p: 'Central da Giga+', tipo: 'Internet', u: 'Imboassica',
+    o: 'Internet fixa da unidade. O contrato está no CNPJ de Imboassica.',
+    nao: '', custo: 'mensalidade não informada (fatura negociada de R$ 193,59)', pg: 'Boleto', st: 'Ativo · cortou 2 vezes por atraso' },
+  { n: 'Internet 4G (Uanderson)', p: 'Uanderson', tipo: 'Internet', u: 'Cabiúnas, UTE',
+    o: 'Link de internet 4G, sem contrato de fidelidade, desde 10/07/2026.',
+    nao: '', custo: 'R$ 135,00/mês por unidade', pg: 'PIX, dia 10', st: 'Ativo · em dia desde 12/11' },
+  { n: 'Starlink', p: 'Conta Starlink (app)', tipo: 'Internet', u: 'Cabiúnas, Linhares',
+    o: 'Internet via satélite (plano Residencial em Cabiúnas, ativado em 01/10).',
+    nao: '', custo: 'R$ 378,00/mês', pg: 'PIX/cartão, dia 10', st: 'Ativo' },
+  { n: 'Google Workspace', p: 'Painel de administração Google', tipo: 'Sistema', u: 'Todas',
+    o: 'E-mails corporativos @bemnutrialimenta.com.br: criar e suspender contas, recuperar senhas.',
+    nao: '', custo: 'não informado', pg: 'Cartão de crédito (PIX só depois de vencido)', st: 'Ativo · suspenso em 18/11' },
+  { n: 'Tecnibra', p: 'Suporte técnico da fabricante', tipo: 'Equipamento', u: 'Imboassica',
+    o: 'Fabricante das catracas. Orienta remotamente e indica técnico local.',
+    nao: '', custo: '—', pg: '—', st: 'Sob demanda' },
+  { n: 'Técnico avulso de catracas', p: 'Marcos Paulo (Macaé), indicado pela Tecnibra', tipo: 'Suporte', u: 'Imboassica',
+    o: 'Manutenção presencial das catracas, cobrada por visita.',
+    nao: '', custo: '~R$ 350 por atendimento', pg: 'PIX', st: 'Sob demanda' },
+  { n: 'AbleSign', p: 'Plataforma online', tipo: 'Sistema', u: 'Linhares (UTGC)',
+    o: 'Player do cardápio digital na TV do refeitório (rodando em um Fire Stick).',
+    nao: '', custo: 'não informado', pg: '—', st: 'Ativo' },
+  { n: 'Control iD', p: 'Fabricante', tipo: 'Equipamento', u: 'Linhares (UTGC) e outras',
+    o: 'Relógios de ponto eletrônico.',
+    nao: '', custo: '—', pg: '—', st: 'Ativo' },
+  { n: 'Sistema de avaliação via tablet', p: 'Gustavo Rocha (MEI)', tipo: 'Sistema', u: 'Linhares',
+    o: 'Avaliação de satisfação dos clientes no refeitório. Substituiu o sistema anterior de Linhares.',
+    nao: '', custo: 'R$ 60,00/mês por unidade', pg: '—', st: 'Ativo desde 09/11' },
+  { n: 'Sistema anterior de avaliação/totem', p: 'Fornecedor anterior', tipo: 'Sistema', u: 'Linhares',
+    o: 'Avaliação/totem usado antes em Linhares.', nao: '', custo: 'fatura de ~R$ 21 mil contestada', pg: '—', st: 'Desativado' },
+  { n: 'Suporte de TI geral', p: 'Gustavo Rocha (MEI)', tipo: 'Suporte', u: 'Todas',
+    o: 'Atendimento às unidades, gestão dos fornecedores acima, Google Workspace, credenciamentos e este relatório.',
+    nao: '', custo: 'R$ 3.600,00/mês', pg: 'NFS-e, dia 01', st: 'Encerrado em 30/11/2026' },
+  { n: 'TI da Petrobras', p: 'Equipe de TI da base', tipo: 'Infraestrutura', u: 'Bases Petrobras',
+    o: 'Rede, salas técnicas, equipe de altura e liberação de acesso para técnicos dentro das bases.',
+    nao: '', custo: '—', pg: '—', st: 'Cliente' },
+];
+
+// "Deu problema, quem eu chamo?"
+export const acionar = [
+  ['Caixa/PDV, sistema XMENU, rede ou computador em Imboassica ou Cabiúnas', 'Echo Sistemas'],
+  ['Impressora locada parada ou sem tinta/toner', 'Prisma'],
+  ['Totem não passa cartão ou aparece "terminal não habilitado"', 'Primeiro conferir se a licença Elgin está paga; depois, Echo'],
+  ['Maquininha com defeito, falta de bobina, bandeira de vale não passa', 'Cielo (Alelo: credenciamento próprio)'],
+  ['Sem internet em Imboassica', 'Giga+ (conferir se a fatura está paga)'],
+  ['Sem internet em Cabiúnas ou UTE', 'Internet 4G (Uanderson); em Cabiúnas, também a Starlink'],
+  ['Sem internet em Linhares', 'Starlink'],
+  ['Catraca parando ou sem rede', 'Tecnibra → técnico avulso'],
+  ['E-mail suspenso, conta nova ou senha esquecida', 'Administrador do Google Workspace'],
+  ['Visita técnica dentro de base Petrobras', 'Pedir liberação com antecedência; janela 9h–11h ou depois das 14h'],
+];
+
+// Acessos que precisam passar para a administração (sem senhas aqui)
+export const acessos = [
+  ['Google Workspace (administrador)', 'Criar/suspender e-mails, trocar o cartão de cobrança'],
+  ['Conta Starlink', 'Pagamento das antenas de Cabiúnas e Linhares'],
+  ['Portal e app XMENU', 'Júlio e Zé Neto já têm acesso desde 12/11'],
+  ['Portal de Boletos Elgin', 'Acesso com CNPJ da unidade + número da NF'],
+  ['Giga+ e Internet 4G', 'Contatos de cobrança e suporte das internets'],
+  ['AbleSign e sistema de avaliação', 'Atualização do cardápio e dos painéis de Linhares'],
+];
