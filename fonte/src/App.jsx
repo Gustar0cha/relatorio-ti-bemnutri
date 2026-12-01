@@ -16,7 +16,8 @@ import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import DownloadIcon from '@mui/icons-material/Download';
 import { Button } from '@mui/material';
-import { tickets, fixed, variable, timeline, buys, inventario, calendario, periodo, fontes, prestadores, acionar, acessos, contratos } from './data.js';
+import { tickets, fixed, variable, timeline, buys, inventario, calendario, periodo, fontes, prestadores, acionar, acessos, contratos, contatos } from './data.js';
+import { Link } from '@mui/material';
 
 const GREEN = '#285F48', GOLD = '#C09E57';
 const theme = createTheme({
@@ -378,13 +379,37 @@ function Atencao() {
   );
 }
 
+/* ---------- Contatos ---------- */
+const digits = (v) => v.replace(/\D/g, '');
+const hrefOf = (c) => c.tipo === 'wa' ? `https://wa.me/${digits(c.v)}` : c.tipo === 'tel' ? `tel:+${digits(c.v)}` : c.tipo === 'email' ? `mailto:${c.v}` : c.tipo === 'url' ? c.v : null;
+const showOf = (c) => c.tipo === 'url' ? c.v.replace(/^https?:\/\//, '').replace(/\/$/, '') : c.v;
+const contatoTexto = (k) => (contatos[k] || []).map((c) => `${c.l}: ${c.v}`).join(' | ');
+function ContactList({ k, dense }) {
+  const list = contatos[k] || [];
+  if (!list.length) return <Typography variant="caption" color="text.secondary">—</Typography>;
+  return (
+    <Stack spacing={dense ? .4 : .6}>
+      {list.map((c, i) => {
+        const h = hrefOf(c);
+        return (
+          <Box key={i} sx={{ lineHeight: 1.3 }}>
+            <Typography variant="caption" color="text.secondary" display="block">{c.l}</Typography>
+            {h ? <Link href={h} target={c.tipo === 'url' || c.tipo === 'wa' ? '_blank' : undefined} rel="noopener" variant="body2" fontWeight={650} underline="hover" sx={{ wordBreak: 'break-word' }}>{showOf(c)}</Link>
+               : <Typography variant="body2" fontWeight={c.tipo === 'txt' && /\d/.test(c.v) ? 650 : 400}>{c.v}</Typography>}
+          </Box>
+        );
+      })}
+    </Stack>
+  );
+}
+
 /* ---------- Contratos e pagamentos ---------- */
 const pend = (t) => /a confirmar|não informado|não levantad/i.test(t);
 const Val = ({ t, b }) => <Typography variant="body2" component="span" fontWeight={b ? 700 : 400} color={pend(t) ? 'text.secondary' : 'text.primary'} fontStyle={pend(t) ? 'italic' : 'normal'}>{t}</Typography>;
 function Contratos() {
   const mobile = useMediaQuery('(max-width:900px)');
   return (
-    <Section title="Contratos e pagamentos" sub="Fornecedor, objeto, tipo de contrato, vigência, valor, vencimento e situação dos pagamentos.">
+    <Section title="Contratos e pagamentos" sub="Fornecedor, objeto, tipo de contrato, vigência, valor, vencimento, situação dos pagamentos e contato.">
       <Alert severity="info" variant="outlined" sx={{ mb: 2, bgcolor: '#fff' }}>
         Os itens marcados como <i>a confirmar</i> são de contratos assinados antes da TI atual. Os documentos estão com o jurídico da Bem Nutri e não foram repassados à TI. Na gestão atual da TI só o contrato de infraestrutura da Echo foi fechado.
       </Alert>
@@ -400,6 +425,9 @@ function Contratos() {
                   <React.Fragment key={l}><Typography variant="caption" color="text.secondary" sx={{ pt: .2 }}>{l}</Typography><Val t={t} b={b} /></React.Fragment>
                 ))}
               </Box>
+              <Divider sx={{ my: 1 }} />
+              <Typography variant="caption" fontWeight={700} color="text.secondary">CONTATO</Typography>
+              <Box sx={{ mt: .5 }}><ContactList k={c.k} dense /></Box>
             </CardContent></Card>
           ))}
         </Stack>
@@ -407,18 +435,18 @@ function Contratos() {
         <Card><TableContainer>
           <Table size="small">
             <TableHead><TableRow>
-              {['Fornecedor / objeto', 'Unidades', 'Contrato e vigência', 'Valor', 'Vencimento', 'Último pagamento', 'Em aberto / próximo'].map((h) => <TableCell key={h}>{h}</TableCell>)}
+              {['Fornecedor / objeto', 'Contrato e vigência', 'Valor', 'Vencimento', 'Último pagamento', 'Em aberto / próximo', 'Contato'].map((h) => <TableCell key={h}>{h}</TableCell>)}
             </TableRow></TableHead>
             <TableBody>
               {contratos.map((c, i) => (
                 <TableRow key={i} hover sx={{ verticalAlign: 'top' }}>
-                  <TableCell sx={{ minWidth: 190 }}><Typography variant="body2" fontWeight={700}>{c.f}</Typography><Typography variant="caption" color="text.secondary">{c.o}</Typography></TableCell>
-                  <TableCell><Val t={c.u} /></TableCell>
+                  <TableCell sx={{ minWidth: 180 }}><Typography variant="body2" fontWeight={700}>{c.f}</Typography><Typography variant="caption" color="text.secondary" display="block">{c.o}</Typography><Typography variant="caption" fontWeight={650} display="block" sx={{ mt: .5 }}>{c.u}</Typography></TableCell>
                   <TableCell sx={{ minWidth: 160 }}><Val t={c.tipo} /><Typography variant="caption" display="block" color={pend(c.vig) ? 'text.secondary' : 'text.primary'} fontStyle={pend(c.vig) ? 'italic' : 'normal'}>{c.vig}</Typography></TableCell>
                   <TableCell sx={{ minWidth: 130 }}><Val t={c.v} b /></TableCell>
                   <TableCell><Val t={c.venc} /></TableCell>
                   <TableCell sx={{ minWidth: 150 }}><Val t={c.ult} /></TableCell>
                   <TableCell sx={{ minWidth: 170 }}><Val t={c.ab} /></TableCell>
+                  <TableCell sx={{ minWidth: 170 }}><ContactList k={c.k} dense /></TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -464,6 +492,9 @@ function Prestadores() {
                     <Typography variant="caption" color="text.secondary">Custo</Typography><Typography variant="caption" fontWeight={650}>{p.custo}</Typography>
                     <Typography variant="caption" color="text.secondary">Pagamento</Typography><Typography variant="caption" fontWeight={650}>{p.pg}</Typography>
                   </Box>
+                  <Divider sx={{ my: 1.25 }} />
+                  <Typography variant="caption" fontWeight={700} color="text.secondary">CONTATO</Typography>
+                  <Box sx={{ mt: .5 }}><ContactList k={p.k} dense /></Box>
                 </CardContent>
               </Card>
             </Grid>
@@ -506,8 +537,8 @@ function baixarXML() {
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<relatorioTI empresa="Bem Nutri" periodoInicio="${periodo.inicio}" periodoFim="${periodo.fim}" atualizadoEm="${periodo.atualizado}">`,
-    group('contratos', 'contrato', contratos.map((c) => ({ fornecedor: c.f, objeto: c.o, unidades: c.u, tipoContrato: c.tipo, vigencia: c.vig, valor: c.v, vencimento: c.venc, ultimoPagamento: c.ult, emAberto: c.ab }))),
-    group('prestadores', 'prestador', prestadores.map((p) => ({ nome: p.n, contato: p.p, tipo: p.tipo, unidades: p.u, servico: p.o, naoCobre: p.nao, custo: p.custo, pagamento: p.pg, situacao: p.st }))),
+    group('contratos', 'contrato', contratos.map((c) => ({ fornecedor: c.f, objeto: c.o, unidades: c.u, tipoContrato: c.tipo, vigencia: c.vig, valor: c.v, vencimento: c.venc, ultimoPagamento: c.ult, emAberto: c.ab, contato: contatoTexto(c.k) }))),
+    group('prestadores', 'prestador', prestadores.map((p) => ({ nome: p.n, contato: p.p, tipo: p.tipo, unidades: p.u, servico: p.o, naoCobre: p.nao, custo: p.custo, pagamento: p.pg, situacao: p.st, contato: contatoTexto(p.k) }))),
     group('chamados', 'chamado', tickets.map((t, i) => ({ numero: i + 1, data: t.d, unidade: t.u, categoria: t.c, titulo: t.t, descricao: t.x, responsavel: t.r, status: stLabel(t.s) }))),
     group('custosFixos', 'custo', fixed.map((f) => ({ unidade: f.u, fornecedor: f.f, item: f.i, valorMensal: f.v.toFixed(2), vencimento: f.venc }))),
     group('pagamentosAvulsos', 'pagamento', variable.map((v) => ({ data: v.d, unidade: v.u, item: v.i, valor: v.v === null ? '' : v.v.toFixed(2), situacao: v.s }))),
@@ -564,7 +595,7 @@ function App() {
       <Container maxWidth="lg" sx={{ pb: 5 }}>
         <Box sx={{ pt: tab === 0 ? 2 : 0 }}>{views[tab]}</Box>
         <Alert severity="info" variant="outlined" sx={{ mt: 3, bgcolor: '#fff' }}>
-          <b>Fontes:</b> {fontes} Dados pessoais, senhas e contatos foram omitidos de propósito.
+          <b>Fontes:</b> {fontes} Senhas e dados pessoais foram omitidos de propósito. Os contatos são os dos fornecedores, compartilhados nas conversas.
         </Alert>
         <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 2 }}>Relatório preparado pela TI · atualizado em {periodo.atualizado}</Typography>
       </Container>
