@@ -226,7 +226,7 @@ export const contratos = [
 // Contatos dos fornecedores (tirados das conversas). tipo: tel | wa | email | url | txt
 export const contatos = {
   echo: [
-    { l: 'Maurício Aguiar (comercial e suporte)', tipo: 'txt', v: 'WhatsApp com a administração' },
+    { l: 'Maurício Aguiar (comercial e suporte)', tipo: 'wa', v: '+55 22 99985-1289' },
     { l: 'Marcos Vinícius (técnico)', tipo: 'wa', v: '+55 22 99985-6264' },
     { l: 'Cobranças', tipo: 'txt', v: 'Enviadas ao WhatsApp e e-mail do financeiro' },
   ],
@@ -243,7 +243,7 @@ export const contatos = {
     { l: 'Contrato', tipo: 'txt', v: 'No CNPJ de Imboassica' },
   ],
   uanderson: [
-    { l: 'Uanderson', tipo: 'txt', v: 'WhatsApp com a administração' },
+    { l: 'Uanderson', tipo: 'wa', v: '+55 61 8115-5891' },
     { l: 'Chave PIX (CNPJ)', tipo: 'txt', v: '29.447.228/0001-06' },
   ],
   starlink: [{ l: 'Conta Starlink', tipo: 'url', v: 'https://www.starlink.com/account' }],
