@@ -202,3 +202,23 @@ export const acessos = [
   ['Giga+ e Internet 4G', 'Contatos de cobrança e suporte das internets'],
   ['AbleSign e sistema de avaliação', 'Atualização do cardápio e dos painéis de Linhares'],
 ];
+
+// Contratos e pagamentos por fornecedor (pedido da administração em 30/11)
+// "a confirmar" = contrato assinado antes da TI atual; o documento está com o jurídico da Bem Nutri
+export const contratos = [
+  { f: 'Echo Sistemas', o: 'Suporte do Sistema XMENU (caixa/PDV e gestão)', u: 'Imboassica, Cabiúnas', tipo: 'Prestação de serviço mensal', vig: 'A confirmar no jurídico (anterior à TI atual)', v: 'R$ 2.640,00/mês (R$ 1.350 + R$ 1.290)', venc: 'Dia 30 · boleto', ult: 'Venc. 30/09 pago ~15/10, com multa de R$ 37,84', ab: 'Venc. 30/10 (junto com a infraestrutura, 4 faturas de R$ 4.165,00 no total). Venc. 30/11 sem informação.' },
+  { f: 'Echo Sistemas', o: 'Manutenção de infraestrutura (rede, PCs, impressoras próprias, totens) com visita mensal', u: 'Imboassica, Cabiúnas', tipo: 'Prestação de serviço mensal', vig: '12 meses: 01/10/2026 a 30/09/2027', v: 'R$ 1.525,00/mês (R$ 875 + R$ 650)', venc: 'Dia 30 · boleto', ult: '—', ab: 'Venc. 30/10 e 30/11 (ver linha acima)' },
+  { f: 'Internet 4G (Uanderson)', o: 'Link de internet 4G', u: 'Cabiúnas, UTE', tipo: 'Mensal, sem fidelidade', vig: 'Desde 10/07/2026, sem prazo', v: 'R$ 270,00/mês (R$ 135 por unidade)', venc: 'Dia 10 · PIX', ult: 'Out. e nov. pagos em 12/11 (R$ 540,00)', ab: 'Próximo: 10/12' },
+  { f: 'Starlink', o: 'Internet via satélite', u: 'Cabiúnas, Linhares', tipo: 'Assinatura mensal, sem fidelidade', vig: 'Cabiúnas desde 01/10/2026; Linhares a confirmar', v: 'R$ 378,00/mês', venc: 'Dia 10 · PIX/cartão', ult: 'Nov. pago ~12/11 (o pagamento tinha falhado em 11/11)', ab: 'Próximo: 10/12' },
+  { f: 'Elgin', o: 'Licença TEF-HUB do totem de autoatendimento', u: 'Cabiúnas', tipo: 'Licença mensal', vig: 'A confirmar no jurídico', v: 'R$ 120,00/mês', venc: 'Dia 05 · boleto', ult: 'Venc. 05/11 pago em 27/11, depois de o totem ser bloqueado', ab: 'Próximo: 05/12' },
+  { f: 'Elgin', o: 'Licença TEF-HUB dos totens de autoatendimento', u: 'Imboassica', tipo: 'Licença mensal', vig: 'A confirmar no jurídico', v: 'Não informado (provavelmente R$ 120 por totem)', venc: 'Dia 05 · boleto', ult: 'Venc. 05/10 pago em 30/10', ab: 'Venc. 05/11 sem informação' },
+  { f: 'Giga+', o: 'Internet fixa', u: 'Imboassica', tipo: 'Contrato de internet (CNPJ de Imboassica)', vig: 'A confirmar no jurídico', v: 'Mensalidade não informada', venc: 'Boleto', ult: 'Fatura negociada de R$ 193,59 paga em 17/11', ab: '—' },
+  { f: 'Google Workspace', o: 'E-mails corporativos @bemnutrialimenta.com.br', u: 'Todas', tipo: 'Assinatura mensal', vig: 'Sem prazo', v: 'Não informado', venc: 'Cartão de crédito', ult: 'Regularizado em 18/11, depois da suspensão', ab: 'Conferir se o cartão cadastrado está ativo' },
+  { f: 'Prisma', o: 'Locação, manutenção e suprimentos de impressoras da ADM', u: 'Cabiúnas, Imboassica', tipo: 'Locação', vig: 'A confirmar no jurídico', v: 'Não informado', venc: '—', ult: '—', ab: '—' },
+  { f: 'Cielo', o: 'Maquininhas, bobinas e credenciamento de bandeiras', u: 'Imboassica, Cabiúnas', tipo: 'Credenciamento (taxa por transação)', vig: 'Indeterminado', v: 'Taxas não levantadas', venc: 'Desconto nas vendas', ult: '—', ab: '—' },
+  { f: 'Sistema de avaliação via tablet (Gustavo Rocha, MEI)', o: 'Avaliação de satisfação dos clientes', u: 'Linhares, Imboassica, Cabiúnas', tipo: 'Assinatura mensal', vig: 'Desde 09/11/2026', v: 'R$ 180,00/mês (R$ 60 por unidade)', venc: 'Mensal', ult: 'A confirmar', ab: '—' },
+  { f: 'Suporte de TI (Gustavo Rocha, MEI)', o: 'Suporte de TI de todas as unidades e gestão dos fornecedores', u: 'Todas', tipo: 'Prestação de serviço mensal', vig: 'Encerrado em 30/11/2026 (notificação de 24/11)', v: 'R$ 3.600,00/mês', venc: 'Dia 01 · NFS-e', ult: 'Último pagamento em 09/10', ab: 'Out. (NFS-e nº 8, venceu em 01/11): R$ 3.706,77 com encargos em 30/11. Nov.: R$ 3.600,00, vence em 01/12.' },
+  { f: 'Técnico avulso de catracas', o: 'Conserto das catracas', u: 'Imboassica', tipo: 'Serviço avulso, sem contrato', vig: '—', v: '~R$ 350 por atendimento', venc: 'PIX', ult: 'Pago ~17/11', ab: '—' },
+  { f: 'AbleSign', o: 'Player do cardápio digital na TV do refeitório', u: 'Linhares (UTGC)', tipo: 'A confirmar', vig: 'A confirmar', v: 'Não informado', venc: '—', ult: '—', ab: '—' },
+  { f: 'Sistema anterior de avaliação/totem', o: 'Avaliação/totem de Linhares (desativado)', u: 'Linhares', tipo: 'A confirmar no jurídico', vig: 'A confirmar', v: 'Fatura de ~R$ 21 mil', venc: '—', ult: '—', ab: 'Contestada; a diretoria decidiu não pagar' },
+];

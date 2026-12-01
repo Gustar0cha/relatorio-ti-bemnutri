@@ -16,7 +16,7 @@ import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import DownloadIcon from '@mui/icons-material/Download';
 import { Button } from '@mui/material';
-import { tickets, fixed, variable, timeline, buys, inventario, calendario, periodo, fontes, prestadores, acionar, acessos } from './data.js';
+import { tickets, fixed, variable, timeline, buys, inventario, calendario, periodo, fontes, prestadores, acionar, acessos, contratos } from './data.js';
 
 const GREEN = '#285F48', GOLD = '#C09E57';
 const theme = createTheme({
@@ -122,7 +122,7 @@ function Resumo({ goTo }) {
         </Grid>
       </Grid>
 
-      <Alert severity="warning" icon={<WarningAmberIcon />} sx={{ mt: 2, cursor: 'pointer' }} onClick={() => goTo(4)}>
+      <Alert severity="warning" icon={<WarningAmberIcon />} sx={{ mt: 2, cursor: 'pointer' }} onClick={() => goTo(5)}>
         <b>Atraso de pagamento foi o principal problema do período:</b> foram {timeline.length} ocorrências, que pararam totens, internet, XMENU e e-mails. Toque para ver a linha do tempo.
       </Alert>
     </>
@@ -378,6 +378,57 @@ function Atencao() {
   );
 }
 
+/* ---------- Contratos e pagamentos ---------- */
+const pend = (t) => /a confirmar|não informado|não levantad/i.test(t);
+const Val = ({ t, b }) => <Typography variant="body2" component="span" fontWeight={b ? 700 : 400} color={pend(t) ? 'text.secondary' : 'text.primary'} fontStyle={pend(t) ? 'italic' : 'normal'}>{t}</Typography>;
+function Contratos() {
+  const mobile = useMediaQuery('(max-width:900px)');
+  return (
+    <Section title="Contratos e pagamentos" sub="Fornecedor, objeto, tipo de contrato, vigência, valor, vencimento e situação dos pagamentos.">
+      <Alert severity="info" variant="outlined" sx={{ mb: 2, bgcolor: '#fff' }}>
+        Os itens marcados como <i>a confirmar</i> são de contratos assinados antes da TI atual. Os documentos estão com o jurídico da Bem Nutri e não foram repassados à TI. Na gestão atual da TI só o contrato de infraestrutura da Echo foi fechado.
+      </Alert>
+      {mobile ? (
+        <Stack spacing={1.25}>
+          {contratos.map((c, i) => (
+            <Card key={i}><CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+              <Typography fontWeight={750}>{c.f}</Typography>
+              <Typography variant="body2" color="text.secondary">{c.o}</Typography>
+              <Divider sx={{ my: 1 }} />
+              <Box sx={{ display: 'grid', gridTemplateColumns: '92px 1fr', columnGap: 1.5, rowGap: .6 }}>
+                {[['Unidades', c.u], ['Contrato', c.tipo], ['Vigência', c.vig], ['Valor', c.v, true], ['Vencimento', c.venc], ['Último pgto.', c.ult], ['Em aberto', c.ab]].map(([l, t, b]) => (
+                  <React.Fragment key={l}><Typography variant="caption" color="text.secondary" sx={{ pt: .2 }}>{l}</Typography><Val t={t} b={b} /></React.Fragment>
+                ))}
+              </Box>
+            </CardContent></Card>
+          ))}
+        </Stack>
+      ) : (
+        <Card><TableContainer>
+          <Table size="small">
+            <TableHead><TableRow>
+              {['Fornecedor / objeto', 'Unidades', 'Contrato e vigência', 'Valor', 'Vencimento', 'Último pagamento', 'Em aberto / próximo'].map((h) => <TableCell key={h}>{h}</TableCell>)}
+            </TableRow></TableHead>
+            <TableBody>
+              {contratos.map((c, i) => (
+                <TableRow key={i} hover sx={{ verticalAlign: 'top' }}>
+                  <TableCell sx={{ minWidth: 190 }}><Typography variant="body2" fontWeight={700}>{c.f}</Typography><Typography variant="caption" color="text.secondary">{c.o}</Typography></TableCell>
+                  <TableCell><Val t={c.u} /></TableCell>
+                  <TableCell sx={{ minWidth: 160 }}><Val t={c.tipo} /><Typography variant="caption" display="block" color={pend(c.vig) ? 'text.secondary' : 'text.primary'} fontStyle={pend(c.vig) ? 'italic' : 'normal'}>{c.vig}</Typography></TableCell>
+                  <TableCell sx={{ minWidth: 130 }}><Val t={c.v} b /></TableCell>
+                  <TableCell><Val t={c.venc} /></TableCell>
+                  <TableCell sx={{ minWidth: 150 }}><Val t={c.ult} /></TableCell>
+                  <TableCell sx={{ minWidth: 170 }}><Val t={c.ab} /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer></Card>
+      )}
+    </Section>
+  );
+}
+
 /* ---------- Prestadores ---------- */
 const TIPO_COR = { 'Sistema': ['#e8eef7', '#3b5b8a'], 'Sistema + Suporte': ['#e8eef7', '#3b5b8a'], 'Internet': ['#e8f0ec', GREEN], 'Pagamentos': ['#f6efe0', '#7a5f22'], 'Equipamento': ['#f1ecf6', '#5d4a7a'], 'Suporte': ['#fbe9e2', '#8a4a2f'], 'Infraestrutura': ['#eef1ef', '#4a5852'] };
 function Prestadores() {
@@ -455,6 +506,7 @@ function baixarXML() {
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<relatorioTI empresa="Bem Nutri" periodoInicio="${periodo.inicio}" periodoFim="${periodo.fim}" atualizadoEm="${periodo.atualizado}">`,
+    group('contratos', 'contrato', contratos.map((c) => ({ fornecedor: c.f, objeto: c.o, unidades: c.u, tipoContrato: c.tipo, vigencia: c.vig, valor: c.v, vencimento: c.venc, ultimoPagamento: c.ult, emAberto: c.ab }))),
     group('prestadores', 'prestador', prestadores.map((p) => ({ nome: p.n, contato: p.p, tipo: p.tipo, unidades: p.u, servico: p.o, naoCobre: p.nao, custo: p.custo, pagamento: p.pg, situacao: p.st }))),
     group('chamados', 'chamado', tickets.map((t, i) => ({ numero: i + 1, data: t.d, unidade: t.u, categoria: t.c, titulo: t.t, descricao: t.x, responsavel: t.r, status: stLabel(t.s) }))),
     group('custosFixos', 'custo', fixed.map((f) => ({ unidade: f.u, fornecedor: f.f, item: f.i, valorMensal: f.v.toFixed(2), vencimento: f.venc }))),
@@ -477,7 +529,7 @@ function baixarXML() {
 function App() {
   const [tab, setTab] = useState(0);
   const go = (i) => { setTab(i); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const views = [<Resumo goTo={go} />, <Prestadores />, <Chamados />, <Custos />, <Atrasos />, <Compras />, <Atencao />];
+  const views = [<Resumo goTo={go} />, <Contratos />, <Prestadores />, <Chamados />, <Custos />, <Atrasos />, <Compras />, <Atencao />];
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
@@ -489,7 +541,7 @@ function App() {
             Período de {periodo.inicio} a {periodo.fim}. Consolidado a partir das conversas de atendimento com fornecedores e unidades. Valores que só existiam em imagens ou anexos estão marcados como "não informado".
           </Typography>
           <Box sx={{ mt: 2, display: 'inline-flex', alignItems: 'center', gap: 1, bgcolor: 'rgba(255,255,255,.12)', border: '1px solid rgba(255,255,255,.25)', borderRadius: 2, px: 1.5, py: .75 }}>
-            <Typography variant="body2" sx={{ color: '#fff' }}><b style={{ color: GOLD }}>Atenção:</b> o contrato de suporte de TI terminou em 30/11/2026. A aba <b>Prestadores</b> mostra quem cuida de cada serviço daqui em diante.</Typography>
+            <Typography variant="body2" sx={{ color: '#fff' }}><b style={{ color: GOLD }}>Atenção:</b> o contrato de suporte de TI terminou em 30/11/2026. As abas <b>Contratos</b> e <b>Prestadores</b> mostram quem cuida de cada serviço e o que precisa ser pago.</Typography>
           </Box>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ xs: 'stretch', sm: 'center' }} sx={{ mt: 1.5 }}>
             <Box sx={{ bgcolor: GOLD, color: '#1d2a24', borderRadius: 2, px: 1.5, py: .75 }}>
@@ -505,7 +557,7 @@ function App() {
       <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: '1px solid #e2e6e3' }}>
         <Container maxWidth="lg" disableGutters>
           <Tabs value={tab} onChange={(e, v) => go(v)} variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile>
-            {['Resumo', 'Prestadores', 'Chamados', 'Custos', 'Atrasos', 'Compras', 'Atenção'].map((l) => <Tab key={l} label={l} />)}
+            {['Resumo', 'Contratos', 'Prestadores', 'Chamados', 'Custos', 'Atrasos', 'Compras', 'Atenção'].map((l) => <Tab key={l} label={l} />)}
           </Tabs>
         </Container>
       </AppBar>
